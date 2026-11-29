@@ -65,7 +65,7 @@ Three sections, in order:
 | Connect a memory framework | [`mappings/technical-layer/README.md`](mappings/technical-layer/README.md) |
 | Add a new technical mapping | [`mappings/technical-layer/TEMPLATE.md`](mappings/technical-layer/TEMPLATE.md) |
 
-Existing technical-layer mappings: [ACE](mappings/technical-layer/ace.md), [LangMem](mappings/technical-layer/langmem.md), [MemGPT](mappings/technical-layer/memgpt.md), [RAG Pipeline](mappings/technical-layer/rag-pipeline.md).
+Existing technical-layer mappings: [ACE](mappings/technical-layer/ace.md), [LangMem](mappings/technical-layer/langmem.md), [MemGPT](mappings/technical-layer/memgpt.md), [RAG Pipeline](mappings/technical-layer/rag-pipeline.md), [OKF](mappings/technical-layer/okf.md).
 
 ---
 
@@ -134,7 +134,8 @@ All ten live in **[`FRAMEWORK.md` → Named Practices](FRAMEWORK.md#named-practi
         ├── ace.md                     ← Agentic Context Engineering
         ├── langmem.md                 ← LangMem
         ├── memgpt.md                  ← MemGPT
-        └── rag-pipeline.md            ← RAG Pipeline
+        ├── rag-pipeline.md            ← RAG Pipeline
+        └── okf.md                     ← Open Knowledge Format (OKF) v0.3
 ```
 
 ---
