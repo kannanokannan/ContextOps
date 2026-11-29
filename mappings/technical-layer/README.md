@@ -43,6 +43,8 @@ This directory exists for two reasons:
 - [ACE — Agentic Context Engineering](ace.md)
 - [LangMem — Long-term agent memory SDK](langmem.md)
 - [MemGPT — Virtual context management](memgpt.md)
+- [RAG Pipeline — Retrieval-augmented generation](rag-pipeline.md)
+- [Open Knowledge Format (OKF) — Knowledge bundles for agents](okf.md)
 
 Additional mappings to be added as the technical landscape evolves and as contributors submit them.
 
