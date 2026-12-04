@@ -2,9 +2,13 @@
 
 **Enterprise AI Context Framework**
 
-> **Version:** 0.1
+> **Version:** 0.2.0 (2026-12-04)
 > **Read time:** ~12 minutes
 > **License:** Apache 2.0
+
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP 14 ([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119), [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) when, and only when, they appear in all capitals, as shown here.
+
+Only the BCP 14 requirements explicitly marked core or listed under a Named Practice or Delivery Overlay are normative; definitions, stage and role summaries, maturity characteristics, examples, rationale, assessment instruments, notes and other material are informative. See [`CONFORMANCE.md`](CONFORMANCE.md) for applicability and declaration.
 
 ---
 
@@ -52,11 +56,11 @@ Precise vocabulary is itself a deliverable. Buzzword drift — where "agent," "c
 
 **Context Drift** — divergence between an AI agent's working context and current organizational reality. The primary failure mode in production AI systems.
 
-**Continuous Context Operations (CCO)** — the practice of keeping AI agents continuously aligned with organizational reality. Replaces the traditional Build vs. AMS split for AI workloads, because done is no longer a meaningful state.
+**Continuous Context Operations (CCO)** — the practice of keeping AI agents continuously aligned with organizational reality. Replaces the traditional Build vs. AMS split for AI workloads, because done is no longer a meaningful state. The Transition Context Audit at Build-to-Run handover is an event inside CCO, not the end of context operations.
 
 **AI-Anchored Vertical** — the correct unit of AI integration: the end-to-end workflow including what happens to the agent's output, not just what the agent does. Replaces the narrower and misleading "AI use case" framing.
 
-**Pilot-to-Production Conversion Rate** — the percentage of AI pilots that reach persistent production deployment within 12 months. The primary health metric for an enterprise AI program.
+**Pilot-to-Production Conversion Rate** — the percentage of AI pilots that reach persistent production deployment within the organization's declared target window; 12 months if none is declared. The primary health metric for an enterprise AI program.
 
 ### Abstract Enterprise Taxonomy
 
@@ -93,21 +97,21 @@ The ContextOps operating cycle runs in four stages. Each stage is a practice are
 
 **Curate** — Structure, assign ownership, approve, and version Context Assets. Raw knowledge becomes governable context here. Key activities include building the Context Inventory, assigning Context Owners per domain, reconciling contradictory sources before agents consume them, and defining tolerance bands — standards define guardrails, not exact shapes, because every implementation reflects the builder's judgment even with standards in place. Token optimization — selecting and compressing the highest-signal context before it reaches the agent's context window — is the primary technical discipline of this stage.
 
-A raw item does not become a Context Asset merely because it is stored. In Curate, each asset must declare the minimum governance fields that make it safe to supply:
+A raw item does not become a Context Asset merely because it is stored. The seven core governance fields apply to every asset the adopter declares a Context Asset. The following table states the requirements and the questions they answer.
 
-| Curate output | Question answered |
-|---------------|-------------------|
-| Canonical source | Where does truth come from? |
-| Context Owner | Who is accountable for accuracy and currency? |
-| Validity rule | When does this asset expire or require re-verification? |
-| Conflict rule | What happens when sources disagree? |
-| Consumers | Which approved agents, roles, or workflows may consume it? |
-| Shape constraint | How should it be compressed, chunked, or framed before it reaches an agent? |
-| Downstream consumers | Who or what depends on this context being right? |
+| Curate output | Question answered | Core requirement |
+|---------------|-------------------|------------------|
+| Canonical source | Where does truth come from? | The delivery team MUST declare the canonical source of every declared Context Asset. **[core]** |
+| Context Owner | Who is accountable for accuracy and currency? | The adopting organization MUST assign a named Context Owner per asset or domain and declare the accountable owner of every declared Context Asset. **[core]** |
+| Validity rule | When does this asset expire or require re-verification? | The Context Owner MUST declare the validity and re-verification rule for every declared Context Asset. **[core]** |
+| Conflict rule | What happens when sources disagree? | The delivery team MUST declare the conflict rule for every declared Context Asset. **[core]** |
+| Consumers | Which agents, roles, or workflows are approved consumers? | The delivery team MUST declare approved consumers of every declared Context Asset. **[core]** |
+| Shape constraint | How is it compressed, chunked, or framed before it reaches an agent? | The delivery team MUST declare the shape constraint for every declared Context Asset before Supply. **[core]** |
+| Downstream consumers | Who or what depends on this context being right? | The delivery team MUST declare downstream consumers dependent on every declared Context Asset. **[core]** |
 
 The Abstract Enterprise Taxonomy becomes operational in this stage. Systems of Record anchor canonical source decisions. Knowledge Corpus assets require ownership and conflict rules. Telemetry primarily triggers Renew. Cognitive Memory requires the tightest consumer and shape constraints because it changes through use.
 
-**Supply** — Package governed context for approved consuming agents and workflows. The delivery mechanism may be MCP, APIs, retrieval pipelines, or another implementation path; ContextOps governs the context package, provenance, freshness, and declared consumers, not the transport layer or tool permissions. Two critical gates apply: the Transition Context Audit before any Build-to-Run handover, and the AI Amplifier Assessment before any agent gains production access — to verify the consuming workflow is ready to be amplified.
+**Supply** — Package governed context for approved consuming agents and workflows. The delivery mechanism may be MCP, APIs, retrieval pipelines, or another implementation path; ContextOps governs the context package, provenance, freshness, and declared consumers, not the transport layer or tool permissions. Two gates sit here when the corresponding practices are declared: the Transition Context Audit before Build-to-Run handover and the AI Amplifier Assessment before production access.
 
 **Renew** — Monitor context drift, refresh aging assets, retire obsolete context, and trigger re-Capture when organizational reality changes. This stage is the operating home of CCO and what separates ContextOps from a one-time documentation project. Three practices anchor it: Freshness Scoring (proactive aging signals), Transition Context Audit (handover gate), and Non-Deterministic Triage (operating pattern for incidents in probabilistic systems).
 
@@ -121,9 +125,9 @@ The Spine does not change:
 
 **Capture → Curate → Supply → Renew**
 
-What changes is where the Spine attaches. Each delivery model loses context in a different place.
+What changes is where the Spine attaches. Each delivery model loses context in a different place. These are overlay patterns, not additional Named Practices; requirements within a declared overlay apply under that overlay only.
 
-| Delivery mode | ContextOps problem | Primary attachment points |
+| Delivery mode | ContextOps problem | Primary attachment patterns |
 |---------------|-------------------|---------------------------|
 | AMS / Run | Context decays after handover; ownership disappears; operations teams rebuild intent from tickets, runbooks, and system scraps. | Transition Context Audit, Context Freshness Scoring, Non-Deterministic Triage Protocol |
 | Waterfall / Project | Context is frozen too early; requirements documents become stale before go-live. | Context Baseline, Context Delta Review, Transition Context Audit |
@@ -132,15 +136,24 @@ What changes is where the Spine attaches. Each delivery model loses context in a
 
 ### AMS / Run Overlay
 
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+
 In AMS and run-state operations, the main failure is not initial capture. It is decay after handover.
 
 The project team leaves. The operations team inherits tickets, partial runbooks, access paths, and tribal knowledge in fragments. For AI systems, this failure is sharper because agents continue operating on context whose ownership, freshness, and escalation path may no longer be clear.
 
-ContextOps attaches at the Build-to-Run boundary through the Transition Context Audit. Before operations accepts an AI-enabled service, the audit verifies that Context Assets are complete, Context Owners are named, renewal triggers exist, and escalation paths survive the handover.
+ContextOps attaches at the Build-to-Run boundary through the Transition Context Audit. Before operations accepts an AI-enabled service:
+
+- The receiving operations team MUST audit Context Asset completeness before operations accepts an AI-enabled service.
+- The receiving operations team MUST verify named Context Owners before operations accepts the service.
+- The receiving operations team MUST verify renewal triggers exist before operations accepts the service.
+- The receiving operations team MUST verify escalation paths survive handover before operations accepts the service.
 
 Once in run state, Context Freshness Scoring and Non-Deterministic Triage Protocol become the main operating practices. This is CCO in practice: operations keeps agents aligned with current organizational reality instead of treating context as a closed project deliverable. The goal is simple: operations should not have to reconstruct organizational intent from incident history.
 
 ### Waterfall / Project Overlay
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
 
 In Waterfall and phase-gate delivery, context fails because it is treated as fixed too early.
 
@@ -148,21 +161,31 @@ Requirements are baselined, design proceeds, delivery takes months, and organiza
 
 ContextOps does not change phase gates. It adds context gates.
 
-At requirements sign-off, the team creates a Context Baseline: the approved Context Assets, their owners, and their assumptions. Before UAT, a Context Delta Review asks what has changed since baseline. Before go-live, the Transition Context Audit verifies that the receiving team has current context, not just approved documents.
+- The delivery team MUST create a Context Baseline of approved assets, owners and assumptions at requirements sign-off.
+- The delivery team MUST run Context Delta Review before UAT to identify changes since baseline.
+- The delivery team MUST conduct Transition Context Audit before go-live to verify current receiving-team context.
 
 The Waterfall problem is not documentation shortage. It is stale documentation with no renewal mechanism.
 
 ### Agile / Product Overlay
 
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+
 In Agile and product delivery, context fails because it moves too quickly.
 
 Sprint planning, work-item refinement, reviews, retrospectives, design discussions, and support conversations all create context. Much of it never becomes a governed asset. It remains in tickets, chats, meetings, and team memory.
 
-ContextOps attaches lightly to the sprint rhythm. Definition of Ready should identify the context source and owner for any AI-relevant work. Definition of Done should include required updates to affected Context Assets. Release readiness should include a Release Context Audit before production promotion.
+ContextOps attaches lightly to the sprint rhythm.
+
+- The delivery team SHOULD identify context source and owner for AI-relevant work in Definition of Ready.
+- The delivery team SHOULD include required updates to affected Context Assets in Definition of Done.
+- The delivery team SHOULD include Release Context Audit in release readiness before production promotion.
 
 The Agile problem is not lack of learning. It is that learning remains local unless it is captured, curated, and supplied back into the operating model.
 
 ### Platform / Engineering Overlay
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
 
 In platform and engineering work, context fails because it is embedded in artifacts nobody treats as context.
 
@@ -170,7 +193,15 @@ Golden paths, reference architectures, service templates, infrastructure modules
 
 The failure is not neglect. Platform artifacts decay while they are being heavily used, and adoption masks the decay: the more teams depend on a default, the more expensive it becomes to change, and the longer the decision behind it survives the reasoning that produced it. For AI systems this carries the largest blast radius in the estate. Agents read platform artifacts as ground truth and replicate a stale reference architecture to every team that asks, with no human reading the source.
 
-ContextOps attaches at the point of promotion rather than at a delivery gate. Before a default is published to its consumers, the Scale Parity Check verifies that behavior holds at the shape the platform will actually serve, not at the shape it was designed against. Context Conflict Resolution names the precedence order between the platform default, the team override, and the policy repository, so that agents consuming them do not resolve the disagreement silently. Context Freshness Scoring puts a named owner and a re-verification budget on each published default, giving platform context the same operational visibility as the infrastructure it configures.
+ContextOps attaches at the point of promotion rather than at a delivery gate. Scale Parity Check, Context Conflict Resolution and Context Freshness Scoring provide the attachment patterns.
+
+- The delivery team MUST verify parity at the shape actually served before publishing a platform default.
+- The delivery team MUST name precedence between the platform default, team override and policy repository.
+- The agent MUST NOT silently resolve disagreements between platform context sources.
+- The delivery team MUST name an owner for every published default.
+- The Context Owner MUST assign a re-verification budget to each published default.
+
+Named ownership and re-verification give platform context the same operational visibility as the infrastructure it configures.
 
 The platform problem is not undocumented decisions. It is documented decisions that outlive the reasoning behind them, consumed at scale by teams and agents that never see the reasoning at all.
 
@@ -180,7 +211,7 @@ ContextOps preserves delivery-model autonomy. Teams keep their ceremonies, gates
 
 ## Roles
 
-Five roles the framework defines, names, and enables. Each is a viable professional title — something a practitioner would put in their LinkedIn headline.
+Five roles the framework defines, names, and enables. Each is a viable professional title — something a practitioner would put in their LinkedIn headline. The table describes role accountability, not new headcount or unconditional role requirements. The core named Context Owner assignment is specified under Curate.
 
 | Role | Level | Spine Stages | Primary Accountability |
 |------|-------|-------------|----------------------|
@@ -194,7 +225,7 @@ Five roles the framework defines, names, and enables. Each is a viable professio
 
 ## Maturity Model
 
-Five levels. Used as a gate, not a ladder. Organizations below Level 2 should address foundational capability before applying ContextOps practices.
+Five levels. Used as a gate, not a ladder. Level characteristics are descriptive, not readiness criteria or conformance levels.
 
 | Level | Name | Characteristic |
 |-------|------|----------------|
@@ -204,57 +235,148 @@ Five levels. Used as a gate, not a ladder. Organizations below Level 2 should ad
 | 4 | Managed | Continuous Context Operations in place; drift monitored |
 | 5 | Optimizing | Framework metrics drive AI investment decisions |
 
-**Gate rule:** ContextOps practices apply at Level 2 and above. Below Level 2, the intervention is foundational — shared vocabulary, problem definition, stakeholder alignment. Applying ContextOps to a Level 1 organization adds paperwork to confusion.
+**Gate rule:** The adopting organization MUST NOT declare a Named Practice below Maturity Level 2, except as allowed on the Level 1 foundation path. **[core]** Below Level 2 the intervention is foundational — shared vocabulary, problem definition, stakeholder alignment. Applying ContextOps to a Level 1 organization adds paperwork to confusion.
 
 ### Level 1 Foundation Path
 
-Level 1 organizations are not rejected; they are routed to foundation work before ContextOps is applied. The path is deliberately small:
+Level 1 organizations are not rejected; they are routed to foundation work before ContextOps is applied. The path is deliberately small, and completion of its five steps is the readiness gate. The sole pre-Level-2 practice exception is below:
 
 1. Establish shared vocabulary for agent, context, owner, workflow, and production.
-2. Run the Problem Statement Test on one candidate AI initiative.
+2. Run the Problem Statement Test on one candidate AI initiative (the foundation-path exception).
 3. Name the end-to-end workflow the initiative is meant to change.
 4. Identify the first five Context Assets that workflow depends on.
 5. Assign temporary Context Owners for those assets.
 
-When those five steps are complete, the organization has enough structure to enter Level 2 and start the Capture stage without turning confusion into governance paperwork.
+The adopting organization MAY run the Problem Statement Test once on one candidate initiative before Level 2 as part of the foundation path. **[core]**
+
+The adopting organization MUST complete the five foundation steps before entering Level 2 and starting Capture. **[core]**
+
+Completion is the readiness gate; the level characteristics in the table remain descriptive.
 
 ---
 
 ## Named Practices
 
-Ten practices, each gated to Maturity Level 2 and above, each mapped to a Spine stage, each overlaying existing enterprise stacks rather than mandating new tooling.
+Ten Named Practices, each mapped to a Spine stage and overlaying existing enterprise stacks rather than mandating new tooling. The core maturity gate and declaration rule determine applicability.
 
 **1. Problem Statement Test** *(Capture)*
-Before any context design begins, classify the use case: tame problem (clear inputs, clear outputs, repeatable) or wicked problem (requirements change as you work, stakeholders disagree on success, no test for done). Almost every AI initiative is the second type, planned as if it were the first. Explicit classification changes the engagement model. Applying PMBOK-style planning to a wicked problem produces paperwork, not progress.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+The delivery team MUST classify the use case as tame or wicked before any context design begins.
+
+A tame problem has clear inputs, clear outputs and is repeatable; for a wicked problem requirements change as you work, stakeholders disagree on success, and there is no test for done. Almost every AI initiative is the second type, planned as if it were the first. Explicit classification changes the engagement model. Applying PMBOK-style planning to a wicked problem produces paperwork, not progress.
 
 **2. Mental Model Calibration** *(Capture / early Curate)*
-Document the actual mental model each stakeholder type holds about the agent being built. Gap-analyze against the capability being deployed. Define the enablement required to close each gap. If end-users believe the agent is a search box, designing for agentic composability will not land. The agent will be marginally useful to a user who could have made it materially useful with a different mental model.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST document the actual mental model each stakeholder type holds about the agent.
+- The delivery team MUST gap-analyze stakeholder mental models against the deployed capability.
+- The delivery team MUST define enablement required to close each mental-model gap.
+
+If end-users believe the agent is a search box, designing for agentic composability will not land. The agent will be marginally useful to a user who could have made it materially useful with a different mental model.
 
 **3. Downstream Task Tracing** *(Capture)*
-Map not just what the agent does, but what happens to its output. Who acts on it. What decision it drives. What breaks if the output is wrong. Automating a report that still requires a person to read, interpret, and act on it has not removed the bottleneck — it has dressed it up. This trace determines whether the right unit of integration is an agent, a full AI-anchored vertical, or something in between.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST map what happens to the agent's output, including who acts on it.
+- The delivery team MUST identify which decision the output drives.
+- The delivery team MUST identify what breaks if the output is wrong.
+
+Automating a report that still requires a person to read, interpret, and act on it has not removed the bottleneck — it has dressed it up. This trace determines whether the right unit of integration is an agent, a full AI-anchored vertical, or something in between.
 
 **4. Transition Context Audit** *(Supply → Renew boundary)*
-Before any Build-to-Run handover, the receiving operations team verifies: (a) context inventory is complete, (b) context ownership transfers are explicitly named, (c) renewal triggers are identified, (d) escalation paths to original builders are preserved. The AMS scramble — where operations teams land with limited transition knowledge and rebuild from scratch in their own way — is consistent enough across organizations to require a named gate. AI agents inherit this failure pattern without this practice.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The receiving operations team MUST verify inventory completeness before any Build-to-Run handover.
+- The receiving operations team MUST verify explicitly named ownership transfers before handover.
+- The receiving operations team MUST verify identified renewal triggers before handover.
+- The receiving operations team MUST verify preserved escalation paths to original builders before handover.
+
+The AMS scramble — where operations teams land with limited transition knowledge and rebuild from scratch in their own way — is consistent enough across organizations to require a named gate. AI agents inherit this failure pattern without this practice.
 
 **5. Workflow-First Migration** *(Cross-cutting)*
-When ContextOps is deployed in a tool-replacement context, the unit of migration must be the workflow with its affordances — not the tool. Tool-for-tool replacement fails because users' workflows are built around the old tool's specific capabilities. Replacing a legacy collaboration platform with a modern suite by mapping features rather than workflows fails not because of the tools but because the workflow affordances were never mapped or preserved. The Context Asset connection is explicit: every critical affordance must be represented as governed context, with an owner, validity rule, and downstream consumer before the new workflow is considered ready. The Two-Cost-Line Diagnostic is the detection mechanism.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST migrate the workflow with its affordances rather than the tool in tool replacement.
+- The delivery team MUST represent every critical affordance as governed context before workflow readiness.
+- The delivery team MUST assign an owner to every critical affordance before workflow readiness.
+- The delivery team MUST specify a validity rule for every critical affordance before workflow readiness.
+- The delivery team MUST specify a downstream consumer for every critical affordance before workflow readiness.
+
+Tool-for-tool replacement fails because users' workflows are built around the old tool's specific capabilities. Replacing a legacy collaboration platform with a modern suite by mapping features rather than workflows fails not because of the tools but because the workflow affordances were never mapped or preserved. The Two-Cost-Line Diagnostic is the detection mechanism.
 
 **6. Context Freshness Scoring** *(Renew)*
-Every Context Asset is tagged with a freshness budget set by its Context Owner — the maximum age before re-verification is required. Budgets vary by volatility: pricing changes weekly, org structure shifts monthly, cultural norms move yearly. Assets past their budget are flagged in the Context Inventory, and agents consuming expired assets are surfaced as operating at risk. Re-verification means a named human confirmed the asset is current, not that a sync job ran. Stale context surfaces in agent systems as confident wrong output — fluent, plausible, and indistinguishable from truth until a human catches it. Freshness Scoring is what gives Context Assets the same operational visibility as production infrastructure. An asset without a freshness signal is an asset without monitoring.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The Context Owner MUST set and tag every Context Asset in the practice's scope with a volatility-based maximum-age freshness budget.
+- The named Renew role MUST flag assets past their freshness budget in the Context Inventory.
+- The named Renew role MUST flag agents consuming expired assets as operating at risk; supply expired assets only on that basis.
+- The Context Owner MUST have a named human confirm the asset is current at re-verification, not merely a sync job.
+
+Budgets vary by volatility: pricing changes weekly, org structure shifts monthly, cultural norms move yearly. Stale context surfaces in agent systems as confident wrong output — fluent, plausible, and indistinguishable from truth until a human catches it. Freshness Scoring is what gives Context Assets the same operational visibility as production infrastructure. An asset without a freshness signal is an asset without monitoring.
 
 **7. AI Amplifier Assessment** *(Supply)*
-Before granting an agent production access to a Context Asset, assess what the agent will amplify in the consuming workflow. AI does not introduce new capabilities — it amplifies existing ones. An agent deployed into a well-run team accelerates a well-run team. The same agent deployed into a team with weak reviews, inconsistent standards, or unstated rule-bending accelerates each of those instead, and the agent cannot tell the difference. The assessment maps the agent's reach, inventories the strengths and dysfunctions it will compound, and scores the asymmetry. Where dysfunction amplification outweighs strength amplification, the deployment context is not ready — the remediation is to fix the underlying dysfunction, not to wrap the agent in additional guardrails.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST assess what an agent will amplify in its consuming workflow before granting production access to a Context Asset.
+- The assessor MUST map the agent's reach.
+- The assessor MUST inventory workflow strengths and dysfunctions the agent will compound.
+- The assessor MUST score asymmetry between strengths and dysfunctions.
+- The adopting organization MUST NOT consider a deployment context ready when dysfunction amplification outweighs strength amplification.
+- The delivery team MUST remediate underlying dysfunction rather than adding guardrails when dysfunction amplification outweighs strengths.
+
+AI does not introduce new capabilities — it amplifies existing ones. An agent deployed into a well-run team accelerates a well-run team. The same agent deployed into a team with weak reviews, inconsistent standards, or unstated rule-bending accelerates each of those instead, and the agent cannot tell the difference.
 
 **8. Scale Parity Check** *(Cross-cutting)*
-Before promoting any Context Asset or agent from pilot to production — or before extending across regions or business units — verify behavior parity at production shape. Pilot success guarantees nothing about production behavior. Data volume, user population breadth, latency profile, regional regulation, and language all change retrieval behavior in ways invisible in pilot. The check defines a parity baseline as input/output pairs from pilot, runs the same set under production conditions, and classifies each divergence as acceptable variance, scope restriction needed, or asset remediation needed. Documented parity exceptions signed by the Context Owner are acceptable. Silent acceptance of unexplained divergence in production is not.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST verify behavior parity at production shape before promoting assets or agents from pilot to production.
+- The delivery team MUST verify behavior parity before regional or business-unit extension.
+- The delivery team MUST define a parity baseline of pilot input/output pairs.
+- The delivery team MUST run the same input/output set under production conditions.
+- The delivery team MUST classify each divergence as acceptable variance, scope restriction needed, or asset remediation needed.
+- The adopting organization MAY accept documented parity exceptions signed by the Context Owner.
+- The delivery team MUST NOT silently accept unexplained divergence in production.
+
+Pilot success guarantees nothing about production behavior. Data volume, user population breadth, latency profile, regional regulation, and language all change retrieval behavior in ways invisible in pilot.
 
 **9. Context Conflict Resolution** *(Curate)*
-For each Context Asset, name the canonical source — a single system of record or a single Context Owner — and define the precedence order when other sources disagree. Before any source is declared canonical, it must be confirmed by three independent, non-colluding sources. If fewer than three sources agree, the asset is flagged as contested, not canonical. Canonicalization requires deliberation: the Context Owner, one peer reviewer from an adjacent domain, and one downstream consumer of the asset must all sign off before the precedence order is locked. This is not bureaucracy — it is the minimum viable check against a single compromised or outdated source propagating through every agent that consumes it.
 
-Enterprises run on multiple systems of record that do not agree: pricing in the ERP and pricing in the CRM differ by a day, org structure in HR and the team directory differ after every move, policy in the wiki and policy in the legal repo show conflicting recent edits. Agents have no native conflict detection; they consume whichever source retrieval surfaces first and apply it with confidence. The result is non-deterministic output that looks like a model problem and is, on inspection, a data problem. Where reconciliation is genuinely impossible, the asset declares itself ambiguous and the agent surfaces the ambiguity rather than resolving it silently. Silent resolution of ambiguous context is the worst available outcome.
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+- The delivery team MUST name a single canonical system of record or Context Owner for each Context Asset in the practice's scope.
+- The delivery team MUST define source precedence when other sources disagree.
+- The delivery team MUST confirm a source with three independent, non-colluding sources before declaring it canonical.
+- The delivery team MUST flag an asset as contested, not canonical, when fewer than three sources agree.
+- The Context Owner MUST sign off on canonicalization before precedence is locked.
+- One peer reviewer from an adjacent domain MUST sign off on canonicalization before precedence is locked.
+- One downstream consumer MUST sign off on canonicalization before precedence is locked.
+
+This is not bureaucracy — it is the minimum viable check against a single compromised or outdated source propagating through every agent that consumes it.
+
+TODO(chanakya): A05-8 — the three-independent-source rule remains unchanged; the proposed System of Record exception awaits Kannan's confirmation.
+
+Enterprises run on multiple systems of record that do not agree: pricing in the ERP and pricing in the CRM differ by a day, org structure in HR and the team directory differ after every move, policy in the wiki and policy in the legal repo show conflicting recent edits. Agents have no native conflict detection; they consume whichever source retrieval surfaces first and apply it with confidence. The result is non-deterministic output that looks like a model problem and is, on inspection, a data problem.
+
+- The delivery team MUST reconcile conflicting sources where possible; otherwise declare the asset ambiguous.
+- The agent MUST surface declared uncertainty rather than silently resolving ambiguous context.
+
+Silent resolution of ambiguous context is the worst available outcome.
 
 **10. Non-Deterministic Triage Protocol** *(Renew)*
-Standard ITIL incident management assumes determinism: same input produces same output, failures reproduce, root causes are findable. AI agents break this assumption. The protocol classifies each variance into one of four categories — wrong like a human would be (content failure, fix the Context Asset), wrong in a way no human would be (alignment failure, fix the agent's instructions), variant within acceptable bounds (log and continue), or genuinely non-deterministic for the same input. Only the fourth category requires the new workflow: characterize the output distribution, identify the contributing Context Assets, and apply Context Conflict Resolution or Freshness Scoring as the first remediation. A separate Non-Deterministic Incident Register runs alongside the standard ITSM database — the standard schema mis-handles incidents that cannot be reproduced. The failure mode this protocol prevents is operations teams closing every unexplained agent behavior as "model variance" without classification. Variance must be classified, not dismissed.
+
+*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+Standard ITIL incident management assumes determinism: same input produces same output, failures reproduce, root causes are findable. AI agents break this assumption. The four categories are content failure (wrong like a human would be), alignment failure (wrong in a way no human would be), acceptable variance, and genuinely non-deterministic same-input variance. Only the fourth category uses the new workflow.
+
+- The named Renew role MUST classify each agent variance into the four Non-Deterministic Triage categories rather than dismissing it.
+- The named Renew role MUST fix the contributing Context Asset for content failure.
+- The named Renew role MUST fix the agent's instructions for alignment failure.
+- The named Renew role MUST log and continue for acceptable variance.
+- The named Renew role MUST characterize the output distribution for genuinely non-deterministic same-input variance.
+- The named Renew role MUST identify contributing Context Assets for genuinely non-deterministic incidents.
+- The named Renew role MUST apply Context Conflict Resolution or Freshness Scoring as first remediation for genuinely non-deterministic incidents.
+- The named Renew role MUST maintain a separate Non-Deterministic Incident Register alongside the standard ITSM database.
+
+The standard ITSM schema mis-handles incidents that cannot be reproduced. The failure mode this protocol prevents is operations teams closing every unexplained agent behavior as "model variance" without classification.
 
 ### Spine coverage
 
@@ -273,7 +395,7 @@ Standard ITIL incident management assumes determinism: same input produces same 
 - Not a SaaS product or tool
 - Not tied to any AI vendor or model provider
 - Not a replacement for ITIL, TOGAF, COBIT, or NIST AI RMF — it sits on top
-- Not applicable below Maturity Level 2 — foundational work must come first
+- Not applicable below Maturity Level 2, except for the Level 1 foundation-path permission stated in the core maturity gate
 - Not a solution to wicked problems — it governs context, it does not define strategy
 - Not consulting-as-a-product — though services firms will implement it
 - Not responsible for egress policy, runtime placement, MCP implementation, tool permissions, or approval of side effects
@@ -304,21 +426,21 @@ Each of the seven roles below sees a different version of the same problem. Cont
 
 ## Assessment Instruments
 
-The minimal instruments below support v0.1 adoption. Broader instruments should be added only after field validation.
+The minimal instruments below support adoption. Broader instruments should be added only after field validation.
 
 ### Two-Cost-Line Diagnostic
 
-Three questions for any enterprise running an AI program alongside a legacy system:
+Two questions and a reading for any enterprise running an AI program alongside a legacy system:
 
 1. Is the organization still paying for the legacy system the AI was meant to replace?
 2. If yes, has it been more than 12 months since AI deployment began?
-3. If yes, the migration was tool-for-tool. Context discipline was not established. ContextOps is the intervention.
+**Reading (informative):** If both answers are yes, the migration was tool-for-tool. Context discipline was not established. ContextOps is the intervention.
 
 ### Proposed Shared Metrics
 
 | Metric | Definition | Signal |
 |--------|------------|--------|
-| Pilot-to-Production Conversion Rate | Share of AI pilots reaching persistent production within the organization's target window | Low conversion = weak production pathway |
+| Pilot-to-Production Conversion Rate | Share of AI pilots reaching persistent production within the organization's declared target window; 12 months if none is declared | Low conversion = weak production pathway |
 | Context Freshness Score | Average age of Context Assets actively supplied to production agents | Rising age = drift risk |
 | Two-Cost-Line Ratio | Legacy system spend ÷ AI system spend, post-migration | Should converge toward 0 over 24 months |
 
@@ -376,6 +498,6 @@ It does not replace any of them.
 
 ---
 
-*ContextOps v0.1. Feedback welcome via GitHub Issues.*
+*ContextOps v0.2.0. Feedback welcome via GitHub Issues.*
 
 *Licensed under Apache 2.0.*

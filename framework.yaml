@@ -4,7 +4,7 @@
 framework:
   name: ContextOps
   full_name: Enterprise AI Context Framework
-  version: 0.1
+  version: "0.2.0"
   status: active
   license: Apache-2.0
   tagline: ITIL for AI context
@@ -12,6 +12,8 @@ framework:
     ContextOps is the discipline of building and maintaining shared
     understanding of context across every link in the corporate
     ecosystem that touches an AI agent's behavior.
+
+conformance: CONFORMANCE.md
 
 triad:
   - id: people
@@ -59,6 +61,55 @@ spine:
       practices: [transition-context-audit, context-freshness-scoring, non-deterministic-triage-protocol]
 
   cross_cutting_practices: [workflow-first-migration, scale-parity-check]
+  # Stage and practice summaries are informative; requirements are scoped in FRAMEWORK.md.
+
+taxonomy_tiers:
+  - id: system-of-record
+    name: System of Record (SoR)
+    examples: [ERP, CRM, HRIS]
+    stages: [capture]
+  - id: knowledge-corpus
+    name: Knowledge Corpus
+    examples: [Wikis, runbooks, policy docs]
+    stages: [capture, curate]
+  - id: telemetry
+    name: Telemetry
+    examples: [Logs, metrics, incident history]
+    stages: [renew]
+  - id: cognitive-memory
+    name: Cognitive Memory
+    examples: [Agent interaction history, user preferences]
+    stages: [curate, supply]
+
+curate_governance_fields:
+  core: true
+  applicability: Every Context Asset declared by the adopter
+  fields:
+    - {id: canonical-source, name: Canonical source}
+    - {id: context-owner, name: Context Owner}
+    - {id: validity-rule, name: Validity rule}
+    - {id: conflict-rule, name: Conflict rule}
+    - {id: consumers, name: Consumers}
+    - {id: shape-constraint, name: Shape constraint}
+    - {id: downstream-consumers, name: Downstream consumers}
+
+delivery_overlays:
+  - id: ams
+    name: AMS / Run
+    scope: overlay:ams
+    patterns: [Transition Context Audit, Context Freshness Scoring, Non-Deterministic Triage Protocol]
+  - id: waterfall
+    name: Waterfall / Project
+    scope: overlay:waterfall
+    patterns: [Context Baseline, Context Delta Review, Transition Context Audit]
+  - id: agile
+    name: Agile / Product
+    scope: overlay:agile
+    patterns: [Sprint Context Capture, Work-Item Context Hygiene, Release Context Audit]
+  - id: platform
+    name: Platform / Engineering
+    scope: overlay:platform
+    patterns: [Scale Parity Check, Context Conflict Resolution, Context Freshness Scoring]
 
 continuous_context_operations:
   abbreviation: CCO
@@ -73,6 +124,7 @@ continuous_context_operations:
 
 agent_authority:
   document: agent-authority.md
+  core: true
   scope: >
     Governance responsibilities for agentic AI accountability, autonomy tiering,
     least-agency defaults, and tool/MCP source supply policy.
@@ -91,7 +143,7 @@ roles:
     title: Context Architect
     level: enterprise
     stages: [capture, curate, supply, renew]
-    reports_to: [enterprise-architect, chief-data-officer]
+    accountability: Designs the full operating loop
 
   - id: context-owner
     title: Context Owner
@@ -103,7 +155,7 @@ roles:
     title: Context Curator
     level: practitioner
     stages: [capture, curate]
-    entry_role: true
+    accountability: Hands-on extraction and structuring
 
   - id: ai-onboarding-manager
     title: AI Onboarding Manager
@@ -140,9 +192,11 @@ maturity_model:
       characteristic: Framework metrics drive AI investment decisions
 
   gate_rule: >
-    ContextOps applies at Level 2 and above. Below Level 2, address
+    Named Practices are declared at Level 2 and above. Below Level 2, address
     foundational capability first (shared vocabulary, problem
-    definition, stakeholder alignment).
+    definition, stakeholder alignment). The foundation path permits one Problem Statement Test on one candidate initiative before Level 2.
+  readiness_gate: Completion of the five Level 1 foundation steps
+  level_characteristics: descriptive
   level_1_foundation_path:
     - Establish shared vocabulary for agent, context, owner, workflow, and production
     - Run the Problem Statement Test on one candidate AI initiative
@@ -155,51 +209,61 @@ named_practices:
     name: Problem Statement Test
     stage: capture
     purpose: Classify use case as wicked vs. tame before designing for it
+    core: false
 
   - id: mental-model-calibration
     name: Mental Model Calibration
     stages: [capture, curate]
     purpose: Document and gap-analyze stakeholder mental models
+    core: false
 
   - id: downstream-task-tracing
     name: Downstream Task Tracing
     stage: capture
     purpose: Map what happens to agent output, not just what agent does
+    core: false
 
   - id: transition-context-audit
     name: Transition Context Audit
     stages: [supply, renew]
     purpose: Gate Build-to-Run handovers to prevent context loss
+    core: false
 
   - id: workflow-first-migration
     name: Workflow-First Migration
     scope: cross-cutting
     purpose: Migrate workflows with affordances, not tools
+    core: false
 
   - id: context-freshness-scoring
     name: Context Freshness Scoring
     stage: renew
     purpose: Tag Context Assets with volatility-based freshness budgets and surface expired assets to operators
+    core: false
 
   - id: ai-amplifier-assessment
     name: AI Amplifier Assessment
     stage: supply
     purpose: Assess what an agent will amplify (strengths and dysfunctions) in the consuming workflow before granting production access
+    core: false
 
   - id: scale-parity-check
     name: Scale Parity Check
     scope: cross-cutting
     purpose: Verify behavior parity at production shape before promotion or regional extension
+    core: false
 
   - id: context-conflict-resolution
     name: Context Conflict Resolution
     stage: curate
     purpose: Name the canonical source per Context Asset and define precedence order when systems disagree
+    core: false
 
   - id: non-deterministic-triage-protocol
     name: Non-Deterministic Triage Protocol
     stage: renew
     purpose: Operating pattern for incidents in probabilistic systems that classifies variance rather than dismissing it
+    core: false
 
 stakeholders:
   - role: CEO
@@ -254,7 +318,7 @@ mappings:
 
 assessment_instruments:
   - id: two-cost-line-diagnostic
-    description: Three-question check for tool-for-tool migration failure
+    description: Two questions and a reading for tool-for-tool migration failure
 
   - id: maturity-self-assessment
     description: Ten-question scored mapping to Levels 1-5
@@ -265,6 +329,7 @@ assessment_instruments:
       - pilot-to-production-conversion-rate
       - context-freshness-score
       - two-cost-line-ratio
+    pilot_to_production_conversion_window: "Organization's declared target window; 12 months if none is declared"
 
 resources:
   framework_document: FRAMEWORK.md
