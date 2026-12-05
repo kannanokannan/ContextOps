@@ -136,7 +136,7 @@ What changes is where the Spine attaches. Each delivery model loses context in a
 
 ### AMS / Run Overlay
 
-*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+*Each of these requirements binds an adopter that declares this overlay (`CONFORMANCE.md` §2).*
 
 In AMS and run-state operations, the main failure is not initial capture. It is decay after handover.
 
@@ -153,7 +153,7 @@ Once in run state, Context Freshness Scoring and Non-Deterministic Triage Protoc
 
 ### Waterfall / Project Overlay
 
-*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+*Each of these requirements binds an adopter that declares this overlay (`CONFORMANCE.md` §2).*
 
 In Waterfall and phase-gate delivery, context fails because it is treated as fixed too early.
 
@@ -169,7 +169,7 @@ The Waterfall problem is not documentation shortage. It is stale documentation w
 
 ### Agile / Product Overlay
 
-*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+*Each of these requirements binds an adopter that declares this overlay (`CONFORMANCE.md` §2).*
 
 In Agile and product delivery, context fails because it moves too quickly.
 
@@ -185,7 +185,7 @@ The Agile problem is not lack of learning. It is that learning remains local unl
 
 ### Platform / Engineering Overlay
 
-*Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
+*Each of these requirements binds an adopter that declares this overlay (`CONFORMANCE.md` §2).*
 
 In platform and engineering work, context fails because it is embedded in artifacts nobody treats as context.
 
@@ -345,15 +345,13 @@ Pilot success guarantees nothing about production behavior. Data volume, user po
 *Each of these requirements binds an adopter that declares this practice (`CONFORMANCE.md` §2).*
 - The delivery team MUST name a single canonical system of record or Context Owner for each Context Asset in the practice's scope.
 - The delivery team MUST define source precedence when other sources disagree.
-- The delivery team MUST confirm a source with three independent, non-colluding sources before declaring it canonical.
-- The delivery team MUST flag an asset as contested, not canonical, when fewer than three sources agree.
+- The delivery team MUST confirm a source with three independent, non-colluding sources before declaring it canonical, unless the source is a designated System of Record. A System of Record that the Context Owner designates in the asset's canonical-source declaration is canonical by designation.
+- The delivery team MUST flag an asset as contested, not canonical, when fewer than three sources agree and no designated System of Record covers it.
 - The Context Owner MUST sign off on canonicalization before precedence is locked.
 - One peer reviewer from an adjacent domain MUST sign off on canonicalization before precedence is locked.
 - One downstream consumer MUST sign off on canonicalization before precedence is locked.
 
 This is not bureaucracy — it is the minimum viable check against a single compromised or outdated source propagating through every agent that consumes it.
-
-TODO(chanakya): A05-8 — the three-independent-source rule remains unchanged; the proposed System of Record exception awaits Kannan's confirmation.
 
 Enterprises run on multiple systems of record that do not agree: pricing in the ERP and pricing in the CRM differ by a day, org structure in HR and the team directory differ after every move, policy in the wiki and policy in the legal repo show conflicting recent edits. Agents have no native conflict detection; they consume whichever source retrieval surfaces first and apply it with confidence. The result is non-deterministic output that looks like a model problem and is, on inspection, a data problem.
 

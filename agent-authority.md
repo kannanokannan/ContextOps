@@ -65,8 +65,6 @@ The agent owner MUST assign an Autonomy Tier to every agent. **[core]**
 - The agent owner MUST remove unused capability under Least Agency. **[core]**
 - The agent owner MUST re-review autonomy on a defined cadence. **[core]**
 
-TODO(chanakya): strength — confirm that the direct lifecycle imperatives (record at creation, review, remove unused capability and re-review on a defined cadence) are independent agent-authority core requirements rather than informative Spine mappings; retained to avoid removing a stated action.
-
 ### A4 — Tool Supply Policy
 
 - The agent owner MUST govern each agent-connected tool or MCP source as a supply chain with an assigned trust classification. **[core]**
@@ -94,5 +92,5 @@ TODO(chanakya): strength — confirm that the direct lifecycle imperatives (reco
 
 ## Changelog
 
-- **2026-12-04** — v0.2.0 draft. Agent-authority core obligations expressed with BCP 14 keywords and the ContextBoundary 1.0.0 software enforcement seam clarified.
+- **2026-12-04** — v0.2.0. Agent-authority core obligations expressed with BCP 14 keywords and the ContextBoundary 1.0.0 software enforcement seam clarified.
 - **2026-07-06** — v0.1 created. Agent-authority governance responsibilities (A1–A4) defined and mapped to base ContextOps responsibilities, the Spine, and external standards (OECD / IMDA / OWASP / least-agency). Authored by Chanakya; registered by Hanuman in `DOCUMENT_MAP.md`, `framework.yaml`, and `llms.txt`.

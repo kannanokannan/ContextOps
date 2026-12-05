@@ -1,6 +1,6 @@
 # Conformance
 
-Version: 0.2.0-draft (2026-12-04). Becomes 1.0.0 with the ContextOps 1.0 release.
+Version: 0.2.0 (2026-12-04). Becomes 1.0.0 with the ContextOps 1.0 release. The checklist is `CONFORMANCE-CHECKLIST.md`.
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals.
 
