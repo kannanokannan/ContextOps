@@ -95,7 +95,7 @@ To add a connector for a framework not listed, copy [`mappings/technical-layer/T
 
 ## Status
 
-**v0.1** — Active. Published for feedback and field validation.
+**1.0.0** — Released 2026-12-05 (`RELEASES.md`). Requirements use BCP 14 keywords; conformance is declared, not tested (`CONFORMANCE.md`). Field validation continues.
 
 Ten named practices documented across the full Spine (Capture → Curate → Supply → Renew). See `FRAMEWORK.md` for the current state.
 

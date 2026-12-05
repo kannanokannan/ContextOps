@@ -2,7 +2,7 @@
 
 **A ContextOps governance module for agentic AI.**
 
-Version: 0.2.0 (2026-12-04) · License: Apache 2.0
+Version: 1.0.0 (2026-12-05) · License: Apache 2.0
 
 The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP 14 ([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119), [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) when, and only when, they appear in all capitals, as shown here.
 
@@ -92,5 +92,6 @@ The agent owner MUST assign an Autonomy Tier to every agent. **[core]**
 
 ## Changelog
 
+- **2026-12-05** — v1.0.0. Released as ContextOps 1.0.0. No requirement changed from 0.2.0.
 - **2026-12-04** — v0.2.0. Agent-authority core obligations expressed with BCP 14 keywords and the ContextBoundary 1.0.0 software enforcement seam clarified.
 - **2026-07-06** — v0.1 created. Agent-authority governance responsibilities (A1–A4) defined and mapped to base ContextOps responsibilities, the Spine, and external standards (OECD / IMDA / OWASP / least-agency). Authored by Chanakya; registered by Hanuman in `DOCUMENT_MAP.md`, `framework.yaml`, and `llms.txt`.

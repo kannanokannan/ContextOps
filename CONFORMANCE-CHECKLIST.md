@@ -1,10 +1,10 @@
-# Conformance checklist — ContextOps 0.2.0
+# Conformance checklist — ContextOps 1.0.0
 
-Version: 0.2.0 (2026-12-04). Pairs with `CONFORMANCE.md` 0.2.0. Becomes 1.0.0 with the ContextOps 1.0 release.
+Version: 1.0.0 (2026-12-05). Pairs with `CONFORMANCE.md` 1.0.0. Released with ContextOps 1.0.0 (`RELEASES.md`).
 
 This is the checklist an adopter declares against under `CONFORMANCE.md` §3. Mark every **core** item, and every item of each practice or overlay you declare, `implemented`, `not_implemented` or `not_applicable` (with a one-line reason). Items of a practice or overlay you do not declare are left out. **A declaration is self-reported and not independently verified**, and the claim says so (`CONFORMANCE.md` §4).
 
-**Derivation.** Generated from the BCP 14 requirements in `FRAMEWORK.md` and `agent-authority.md` 0.2.0, one item per requirement sentence, in document order. The text of each item is the sentence itself; the cited section governs.
+**Derivation.** Generated from the BCP 14 requirements in `FRAMEWORK.md` and `agent-authority.md` 1.0.0 (text unchanged from 0.2.0), one item per requirement sentence, in document order. The text of each item is the sentence itself; the cited section governs.
 
 ## Core (every adopter)
 

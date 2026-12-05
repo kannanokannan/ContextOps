@@ -2,7 +2,7 @@
 
 **Enterprise AI Context Framework**
 
-> **Version:** 0.2.0 (2026-12-04)
+> **Version:** 1.0.0 (2026-12-05)
 > **Read time:** ~12 minutes
 > **License:** Apache 2.0
 
@@ -496,6 +496,6 @@ It does not replace any of them.
 
 ---
 
-*ContextOps v0.2.0. Feedback welcome via GitHub Issues.*
+*ContextOps 1.0.0. Feedback welcome via GitHub Issues.*
 
 *Licensed under Apache 2.0.*

@@ -162,4 +162,4 @@ You produce a snapshot. The user decides what to do with it.
 
 ---
 
-*This file is part of ContextOps v0.1. Licensed under Apache 2.0.*
+*This file is part of ContextOps 1.0.0. Licensed under Apache 2.0.*
