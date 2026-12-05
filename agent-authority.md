@@ -2,7 +2,11 @@
 
 **A ContextOps governance module for agentic AI.**
 
-Version: 0.1 (2026-07-06) · License: Apache 2.0
+Version: 0.2.0 (2026-12-04) · License: Apache 2.0
+
+The key words “MUST”, “MUST NOT”, “REQUIRED”, “SHALL”, “SHALL NOT”, “SHOULD”, “SHOULD NOT”, “RECOMMENDED”, “NOT RECOMMENDED”, “MAY”, and “OPTIONAL” in this document are to be interpreted as described in BCP 14 ([RFC 2119](https://www.rfc-editor.org/rfc/rfc2119), [RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)) when, and only when, they appear in all capitals, as shown here.
+
+Only BCP 14 requirements marked core in the four responsibilities section are normative. Vocabulary, rationale, mappings, examples and changelog are informative.
 
 ---
 
@@ -14,17 +18,19 @@ This module does not introduce a new framework. It extends existing ContextOps r
 
 Positioning holds to the doctrine: **ContextOps defines governance, ContextBoundary enforces it.** Nothing here specifies runtime mechanism.
 
+ContextBoundary `agent-authority-enforcement.md` 1.0.0 is the software enforcement seam; neither document’s conformance claim implies the other.
+
 ---
 
 ## Core vocabulary
 
-**Agent Accountability** — Every agent has a single named accountable owner (a human role, not the agent itself). Extends the base *Accountability* and *Context Ownership* responsibilities. An agent with no accountable owner is an ungoverned agent and is out of policy by definition.
+**Agent Accountability** — a named accountable human role for an agent. Extends the base *Accountability* and *Context Ownership* responsibilities. An agent without an accountable owner is ungoverned and out of policy by definition.
 
 **Autonomy Tier** — A classification of how much an agent may do before a human decision is required. This is the base *Trust Classification* responsibility applied to action rather than to context. Tiers are graduated, from narrate-only through to bounded autonomous action within an approved envelope.
 
-**Least Agency** — The default stance: an agent is granted the minimum Autonomy Tier and the minimum tool surface sufficient for its purpose. Any escalation is explicit, owned, and time-bound. Mirrors least-privilege, applied to agent action.
+**Least Agency** — the default stance of minimum autonomy and minimum tool surface sufficient for purpose, with explicit, owned, time-bound escalation. Mirrors least-privilege, applied to agent action.
 
-**Tool Supply Policy** — Which tool and MCP sources an agent is permitted to consume. Extends the base *Context Supply* and *Consumption Policy* responsibilities. Agent-connected tools are treated as a supply chain: each source has a trust classification, and untrusted sources are not consumable regardless of capability.
+**Tool Supply Policy** — which tool and MCP sources an agent is permitted to consume. Extends the base *Context Supply* and *Consumption Policy* responsibilities. Agent-connected tools are treated as a supply chain, classified by source trust.
 
 ---
 
@@ -32,21 +38,46 @@ Positioning holds to the doctrine: **ContextOps defines governance, ContextBound
 
 | # | Responsibility | Extends (base ContextOps) | External anchor |
 |---|----------------|---------------------------|-----------------|
-| A1 | Every agent has a named accountable owner | Accountability / Context Ownership | IMDA agent identity; OWASP ASI |
-| A2 | Every agent carries an Autonomy Tier | Trust Classification | OECD autonomy-level distinction; IMDA graduated autonomy |
-| A3 | Least Agency is the default; escalation is explicit | (new default stance) | Least-agency literature; OWASP ASI |
-| A4 | Agent tool/MCP sources are governed as a supply chain | Context Supply / Consumption Policy | Tool-as-supply-chain-risk literature |
+| A1 | Named accountable owner | Accountability / Context Ownership | IMDA agent identity; OWASP ASI |
+| A2 | Autonomy Tier | Trust Classification | OECD autonomy-level distinction; IMDA graduated autonomy |
+| A3 | Least Agency | (new default stance) | Least-agency literature; OWASP ASI |
+| A4 | Tool Supply Policy | Context Supply / Consumption Policy | Tool-as-supply-chain-risk literature |
 
-These are governance responsibilities that must exist. As with the rest of ContextOps, the module does not prescribe who performs them or the mechanism — only that the responsibility is owned.
+The adopting organization MUST ensure each of the four agent-authority governance responsibilities exists and is owned. **[core]**
+
+The module does not prescribe the mechanism or a new job title — the named subjects denote responsibilities.
+
+### A1 — Accountability
+
+- The adopting organization MUST assign every agent a single named accountable human owner role. **[core]**
+- The agent owner MUST record each agent, its owner, purpose and Autonomy Tier at creation. **[core]**
+
+### A2 — Autonomy Tier
+
+The agent owner MUST assign an Autonomy Tier to every agent. **[core]**
+
+### A3 — Least Agency
+
+- The agent owner MUST grant only the minimum Autonomy Tier sufficient for the agent's purpose. **[core]**
+- The agent owner MUST grant the minimum tool surface sufficient for the agent's purpose. **[core]**
+- The agent owner MUST make every escalation explicit, owned and time-bound; require re-ownership after expiry. **[core]**
+- The agent owner MUST review Autonomy Tier and tool surface against the agent's purpose. **[core]**
+- The agent owner MUST remove unused capability under Least Agency. **[core]**
+- The agent owner MUST re-review autonomy on a defined cadence. **[core]**
+
+### A4 — Tool Supply Policy
+
+- The agent owner MUST govern each agent-connected tool or MCP source as a supply chain with an assigned trust classification. **[core]**
+- The agent owner MUST NOT permit consumption of untrusted tool or MCP sources, regardless of capability. **[core]**
 
 ---
 
 ## Where this maps on the Spine
 
-- **Capture** — record each agent, its owner, its purpose, its Autonomy Tier at creation.
-- **Curate** — review Autonomy Tier and tool surface against purpose; strip unused capability (Least Agency).
-- **Supply** — apply Tool Supply Policy; only trusted-source tools reach the agent.
-- **Renew** — re-review autonomy on a defined cadence; escalations expire and must be re-owned.
+- **Capture** — recording agent, owner, purpose and Autonomy Tier at creation.
+- **Curate** — reviewing Autonomy Tier and tool surface against purpose; removing unused capability (Least Agency).
+- **Supply** — application of Tool Supply Policy, filtering by source trust.
+- **Renew** — re-review of autonomy on a defined cadence, escalation expiry and re-ownership.
 
 ---
 
@@ -61,4 +92,5 @@ These are governance responsibilities that must exist. As with the rest of Conte
 
 ## Changelog
 
+- **2026-12-04** — v0.2.0. Agent-authority core obligations expressed with BCP 14 keywords and the ContextBoundary 1.0.0 software enforcement seam clarified.
 - **2026-07-06** — v0.1 created. Agent-authority governance responsibilities (A1–A4) defined and mapped to base ContextOps responsibilities, the Spine, and external standards (OECD / IMDA / OWASP / least-agency). Authored by Chanakya; registered by Hanuman in `DOCUMENT_MAP.md`, `framework.yaml`, and `llms.txt`.
