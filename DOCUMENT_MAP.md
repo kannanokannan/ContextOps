@@ -140,4 +140,4 @@ All ten live in **[`FRAMEWORK.md` → Named Practices](FRAMEWORK.md#named-practi
 
 ---
 
-*Part of ContextOps v0.1. Licensed under Apache 2.0.*
+*Part of ContextOps 1.0.0. Licensed under Apache 2.0.*

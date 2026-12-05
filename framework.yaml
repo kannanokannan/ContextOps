@@ -4,7 +4,7 @@
 framework:
   name: ContextOps
   full_name: Enterprise AI Context Framework
-  version: "0.2.0"
+  version: "1.0.0"
   status: active
   license: Apache-2.0
   tagline: ITIL for AI context

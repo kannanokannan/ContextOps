@@ -84,4 +84,4 @@ Single-topic commits. Descriptive message with bullet breakdown.
 
 ---
 
-*ContextOps v0.1 · Apache 2.0*
+*ContextOps 1.0.0 · Apache 2.0*

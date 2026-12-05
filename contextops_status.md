@@ -1,14 +1,14 @@
 # ContextOps — Project Status
 
-**Version:** 0.1
-**Last updated:** 2026-06-14
+**Version:** 1.0.0
+**Last updated:** 2026-12-05
 **Canonical source:** This file. Do not track status elsewhere.
 
 ---
 
 ## Overall status
 
-Active v0.1. Core framework documented and published. Distribution packs shipped across 10 LLM environments. Field validation remains separate from public status tracking.
+Released 1.0.0 (`RELEASES.md`): normative requirements in BCP 14, a core plus declared practices, and declaration-only conformance. Core framework documented and published. Distribution packs shipped across 10 LLM environments. Field validation remains separate from public status tracking.
 
 ---
 
@@ -112,4 +112,4 @@ ContextOps does not track sibling project status. ContextBoundary, Sthala, and G
 
 ---
 
-*ContextOps v0.1 — Apache 2.0*
+*ContextOps 1.0.0 — Apache 2.0*
